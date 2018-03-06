@@ -3,30 +3,8 @@ GPIO_Thread uses the [pulsedThread Library](https://github.com/jamieboyd/GPIO_Th
 * SimpleGPIO_thread is a C++ class for simple pulse or train output on a single GPIO pin. A Python wrapper is provided for creating and controlling a SimpleGPIO_thread object from Python.
 * HX711 is a C++ class to control an [HX711 Load Cell Amplifier](https://www.sparkfun.com/products/13879) HX711 load cell amplifier.
 
-## 1) Low Level Hardware Control
+* [Low Level Hardware Control](https://github.com/jamieboyd/GPIO_Thread/wiki/Low-Level-Hardware-Control) describes constants, macros and functions used for access to Raspberry Pi peripherals such as GPIO and PWM
 
-1. GPIOlowLevel.h	- address offsets, plus macros and functions for low level access
-2. GPIOlowLevel.cpp	- functions for peripheral mapping and global variables for those mappings
-
-GPIOlowLevel.h provides constants containing address offsets, plus macros and functions for low level access to Raspberry Pi GPIO peripherals, without using a third-party library for peripheral access. The classes below all use the code in these two files.
-
-The base address for peripheral access is different between different Pi versions. A constant defines which Raspberry Pi board to use. Comment out exactly one of the following 2 lines:
-
-    //#define RPI
-    #define RPI2
-
-Define RPI2 if using a Raspberry Pi 3. It is expected that very few people will still be using a Raspberry Pi 1.
-
-Low level memory for GPIO can be accessed through the newer /dev/gpiomem interface which does not require root access. Unfortunately, the PWM and clock hardware are NOT accessible through /dev/gpiomem, and must be accessed through /dev/mem, which requires running your programs with sudo or gksudo to get root access. A constant is defined for each interface:
-
-    #define IFACE_DEV_GPIOMEM	1	// use this only for GPIO
-    #define IFACE_DEV_MEM	0	// use this for GPIO or PWM and/or clock access
-
-As a user of the classes described below, all you need to know is to use sudo or gksudo when accessing anything other than the GPIO peripheral, and the class (e.g. SimpleGPIO_thread) will use the appropriate interface.
-
-GPIOlowLevel.cpp contains utility functions for peripheral mapping and global variables for the mappings. With the memory mappings available globally, only one instance is needed. The number of threads using each peripheral is also tracked, so the memory mapping can be deleted when it is no longer needed.
-    bcm_peripheralPtr GPIOperi = nullptr; // memory mapping for GPIO peripheral
-    int GPIOperi_users=0;  // number of threads using the GPIO peripheral mapping
 
 ## 2) SimpleGPIO_thread for Pulses and Trains
 1. SimpleGPIO_thread.cpp/h	- C++ class for a thread to do a pulse or a train of pulses on a GPIO pin
