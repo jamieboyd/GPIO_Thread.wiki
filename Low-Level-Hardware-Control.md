@@ -3,7 +3,7 @@
 1. GPIOlowLevel.h	- address offsets, plus macros and functions for low level access
 2. GPIOlowLevel.cpp	- functions for peripheral mapping and global variables for those mappings
 
-GPIOlowLevel.h provides constants containing address offsets, plus macros and functions for low level access to Raspberry Pi GPIO peripherals, without using a third-party library for peripheral access. The classes below all use the code in these two files.
+GPIOlowLevel.h provides constants containing address offsets, plus macros and functions for low level access to Raspberry Pi GPIO peripherals, without using a third-party library for peripheral access. The other classes all use the code in these two files.
 
 The base address for peripheral access is different between different Pi versions. A constant defines which Raspberry Pi board to use. Comment out exactly one of the following 2 lines:
 
@@ -23,4 +23,4 @@ GPIOlowLevel.cpp contains utility functions for peripheral mapping and global va
     bcm_peripheralPtr GPIOperi = nullptr; // memory mapping for GPIO peripheral
     int GPIOperi_users=0;  // number of threads using the GPIO peripheral mapping
 
-[Return to Index](https://github.com/jamieboyd/GPIO_Thread/wiki/Home/)
+[Return to Table of Contents](https://github.com/jamieboyd/GPIO_Thread/wiki/Home/)
