@@ -1,4 +1,4 @@
-HX711 Load Cell Amplifier
+HX711 Load Cell Amplifier code includes the following files:
 * HX711.cpp/h		- C++ class to operate an HX711 Load Cell amplifier, with scaling and taring
 * HX711_runner.cpp	- C++ application that makes an HX711 object and uses it to read weights
 * HX711_Py.cpp		- C++ code to make a Python module to make and use an HX711 object from Python
@@ -15,3 +15,5 @@ Input and gain selection is controlled by adding a number of extra input clock p
 	27              A              64
 
 The HX711 class always runs the HX711 with high gain, input channel A, by using 25 pulses. This maps onto a pulsedThread train with 25 pulses with 1 us delay and duration time. The number of weights obtained is set by the number of trains requested. The timing, number of pulses in the train, and threading is controlled by the pulsedThread superclass. The GPIO reading and writing is thus done from a separate thread. Note that only GPIO access is needed, so the HX711 class can be used without need of root access.
+
+[Return to Table of Contents](https://github.com/jamieboyd/GPIO_Thread/wiki/Home/)
