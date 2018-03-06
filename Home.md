@@ -1,4 +1,4 @@
-# Welcome to the GPIO_Thread wiki!
+## Welcome to the GPIO_Thread wiki!
 GPIO_Thread uses the [pulsedThread Library](https://github.com/jamieboyd/GPIO_Thread) for precise, independent timing of digital output pulses and trains on Raspberry Pi GPIO pins. This includes general pulses or trains of pulses, pulse trains specialized for certain hardware, and special functions like controlling the PWM peripheral.
  
 ## Table of Contents
