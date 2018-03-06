@@ -1,20 +1,12 @@
 # Welcome to the GPIO_Thread wiki!
 GPIO_Thread uses the [pulsedThread Library](https://github.com/jamieboyd/GPIO_Thread) for precise, independent timing of digital output pulses and trains on Raspberry Pi GPIO pins. This includes special functions like the PWM peripheral.
-* SimpleGPIO_thread is a C++ class for simple pulse or train output on a single GPIO pin. A Python wrapper is provided for creating and controlling a SimpleGPIO_thread object from Python.
-* HX711 is a C++ class to control an [HX711 Load Cell Amplifier](https://www.sparkfun.com/products/13879) HX711 load cell amplifier.
+ 
+## Table of Contents
+* [SimpleGPIO_thread](https://github.com/jamieboyd/GPIO_Thread/wiki/SimpleGPIO_thread-Class) is a C++ class for simple pulse or train output on a single GPIO pin. A Python wrapper is provided for creating and controlling a SimpleGPIO_thread object from Python.
+* 
 
-* [Low Level Hardware Control](https://github.com/jamieboyd/GPIO_Thread/wiki/Low-Level-Hardware-Control) describes constants, macros and functions used for access to Raspberry Pi peripherals such as GPIO and PWM
 
-
-## 2) SimpleGPIO_thread for Pulses and Trains
-1. SimpleGPIO_thread.cpp/h	- C++ class for a thread to do a pulse or a train of pulses on a GPIO pin
-2. SimpleGPIO_tester.cpp	- C++ application using SimpleGPIO_thread to do software pulse width modulation
-3. SimpleGPIO_Py.cpp		- C++ code for a Python module to make and use a SimpleGPIO_thread from Python
-4. SimpleGPIO_setup.py		- Python code to make and install the ptSimpleGPIO Python library
-5. PTSimpleGPIO.py		- Python code that wraps the ptSimpleGPIO module in a Python object interface
-6. PTSimpleGPIO_test.py		- Python code with tests for PTSimpleGPIO. May require oscilloscope, LED, or piezo
-
-int pin, int polarity, unsigned int delayUsecs, unsigned int  durUsecs, unsigned int nPulses, int accuracyLevel
+## 2) 
 
 ## 3) HX711 Load Cell Amplifier
 * HX711.cpp/h		- C++ class to operate an HX711 Load Cell amplifier, with scaling and taring
@@ -33,4 +25,3 @@ Input and gain selection is controlled by adding a number of extra input clock p
 	27              A              64
 
 The HX711 class always runs the HX711 with high gain, input channel A, by using 25 pulses. This maps onto a pulsedThread train with 25 pulses with 1 us delay and duration time. The number of weights obtained is set by the number of trains requested. The timing, number of pulses in the train, and threading is controlled by the pulsedThread superclass. The GPIO reading and writing is thus done from a separate thread. Note that only GPIO access is needed, so the HX711 class can be used without need of root access.
-
