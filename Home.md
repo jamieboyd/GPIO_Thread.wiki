@@ -1,7 +1,7 @@
 # Welcome to the GPIO_Thread wiki!
 GPIO_Thread uses the [pulsedThread Library](https://github.com/jamieboyd/GPIO_Thread)for precise, independent timing of digital output pulses and trains on Raspberry Pi GPIO pins. This includes special functions like the PWM peripheral.
 * SimpleGPIO_thread is a C++ class for simple pulse or train output on a single GPIO pin. A Python wrapper is provided for creating and controlling a SimpleGPIO_thread object from Python.
-* HX711 is a C++ class to control an HX711 load cell amplifier
+* HX711 is a C++ class to control an [HX711 Load Cell Amplifier](https://www.sparkfun.com/products/13879)HX711 load cell amplifier
 
 ## 1) Low Level Hardware Control
 
