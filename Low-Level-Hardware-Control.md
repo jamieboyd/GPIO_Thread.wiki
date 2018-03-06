@@ -22,3 +22,5 @@ As a user of the classes described below, all you need to know is to use sudo or
 GPIOlowLevel.cpp contains utility functions for peripheral mapping and global variables for the mappings. With the memory mappings available globally, only one instance is needed. The number of threads using each peripheral is also tracked, so the memory mapping can be deleted when it is no longer needed.
     bcm_peripheralPtr GPIOperi = nullptr; // memory mapping for GPIO peripheral
     int GPIOperi_users=0;  // number of threads using the GPIO peripheral mapping
+
+[Return to Index](https://github.com/jamieboyd/GPIO_Thread/wiki/Home/)
