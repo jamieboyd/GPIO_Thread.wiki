@@ -1,4 +1,4 @@
-## Low Level Hardware Control
+Low Level Hardware Control includes the following files:
 
 1. GPIOlowLevel.h	- address offsets, plus macros and functions for low level access
 2. GPIOlowLevel.cpp	- functions for peripheral mapping and global variables for those mappings
